@@ -137,16 +137,11 @@
     padding-top:16px;padding-bottom:16px;
     border-bottom:1px solid var(--line-on-dark);
   }
-  /* ---------- AYG logo (crossbar-less A + fitted wordmark, one SVG) ---------- */
-  .ayg-mark{display:block;width:auto;height:44px;color:currentColor;overflow:visible;}
-  .ayg-mark .ayg-word{
-    font-family:var(--logo-font);
-    font-weight:400;
-    text-transform:lowercase;
-  }
+  /* ---------- AYG logo ---------- */
+  .ayg-mark{display:block;width:auto;height:40px;object-fit:contain;object-position:left center;}
   .ayg-tagline{
     font-family:var(--logo-font);
-    font-size:0.62rem;letter-spacing:0.2em;margin-top:20px;
+    font-size:0.62rem;letter-spacing:0.2em;margin-top:10px;
     color:var(--stone-on-dark);white-space:nowrap;
   }
   .brand-mark{display:flex;align-items:center;}
@@ -203,8 +198,8 @@
   }
   .hero-media{
     position:absolute;inset:-6% -6% -6% -6%;
-    background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=75');
-    background-size:cover;background-position:center;
+    background-image:url('hero-exterior-narrow.jpg');
+    background-size:cover;background-position:center 58%;
     filter:saturate(0.85) brightness(0.46);
     will-change:transform;
   }
@@ -252,11 +247,34 @@
 
   .studio-media{position:relative;}
   .studio-media .img-panel{
-    aspect-ratio:4/5;
+    aspect-ratio:16/9;
+    max-height:290px;
     background-color:#ececec;
     background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=75');
     background-size:cover;background-position:center;
   }
+  .studio-map{
+    margin-top:24px;
+    border:1px solid var(--line-on-light);
+    background:var(--surface-alt);
+    overflow:hidden;
+  }
+  .studio-map-image{position:relative;display:block;overflow:hidden;line-height:0;}
+  .studio-map-image > img{
+    display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;
+    transition:transform 0.5s var(--ease);
+  }
+  .studio-map-image > img{transition:transform 0.5s var(--ease);}
+  .studio-map-brand{position:absolute;right:14px;bottom:14px;z-index:1;display:block;width:clamp(100px,24%,150px);padding:8px 10px;background:rgba(12,14,16,0.72);border:1px solid rgba(255,255,255,0.28);pointer-events:none;}
+  .studio-map-brand img{display:block;width:100%;height:auto;mix-blend-mode:screen;}
+  .studio-map-image:hover > img{transform:scale(1.025);}
+  .studio-map-link{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px 16px;font-size:0.7rem;letter-spacing:0.12em;
+    text-transform:uppercase;font-weight:500;
+  }
+  .studio-map-link span:last-child{font-size:1rem;transition:transform 0.3s var(--ease);}
+  .studio-map-link:hover span:last-child{transform:translate(3px,-3px);}
   .studio-media-caption{
     display:flex;justify-content:space-between;margin-top:16px;
     font-size:0.7rem;letter-spacing:0.1em;color:var(--stone);text-transform:uppercase;
@@ -284,22 +302,25 @@
   .project-block:last-child{margin-bottom:0;}
   .project-media{
     position:relative;aspect-ratio:16/8.6;background-color:#1b1b1b;background-size:cover;background-position:center;
-    filter:saturate(0.92) brightness(0.72);
   }
   .project-media .meta-top{
-    position:absolute;top:26px;left:26px;right:26px;z-index:2;
-    display:flex;justify-content:space-between;color:#fff;
+    position:absolute;top:22px;left:22px;right:22px;z-index:2;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+    padding:10px 14px;background:rgba(0,0,0,0.52);color:#fff;
     font-size:0.74rem;letter-spacing:0.1em;text-transform:none;font-weight:500;
     text-shadow:0 1px 3px rgba(0,0,0,0.95),0 2px 18px rgba(0,0,0,0.9);
   }
-  .project-media .meta-top .tags span{margin-right:14px;color:#fff;}
+  .project-media .meta-top .tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 14px;}
+  .project-media .meta-top .tags span{color:#fff;}
   .project-media::after{
     content:'';position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.3) 22%,rgba(0,0,0,0.42) 48%,rgba(0,0,0,0.82) 78%,rgba(0,0,0,0.97) 100%);
+    background:linear-gradient(180deg,rgba(0,0,0,0.16) 0%,transparent 30%,transparent 65%,rgba(0,0,0,0.16) 100%);
   }
   .project-media .bottom-text{
-    position:absolute;left:26px;right:26px;bottom:24px;z-index:2;color:#fff;
+    position:absolute;left:22px;bottom:22px;z-index:2;color:#fff;
+    width:min(760px,calc(100% - 44px));
     display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+    padding:18px 20px;background:rgba(0,0,0,0.58);border-left:2px solid rgba(255,255,255,0.92);
   }
   .project-media .bottom-text h3{
     font-size:clamp(1.6rem,3vw,2.5rem);font-weight:600;color:#fff;
@@ -314,6 +335,16 @@
     font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#fff;font-weight:500;
     border-bottom:1px solid #fff;padding-bottom:3px;white-space:nowrap;
     text-shadow:0 1px 3px rgba(0,0,0,0.95);
+  }
+  @media (max-width:640px){
+    .project-media{aspect-ratio:5/4;}
+    .project-media .meta-top{display:none;}
+    .project-media .bottom-text{
+      left:14px;bottom:14px;width:calc(100% - 28px);padding:12px 14px;
+      flex-direction:row;align-items:center;gap:10px;
+    }
+    .project-media .bottom-text h3{font-size:clamp(1.2rem,5vw,1.6rem);line-height:1.1;}
+    .project-media .bottom-text .desc,.project-media .view-link{display:none;}
   }
 
   /* ================= SERVICES ================= */
@@ -345,7 +376,7 @@
   .team .section-head h2{color:var(--white);}
   .team .section-head p{color:var(--stone-on-dark);}
   .team-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.6vw,36px);
+    display:grid;grid-template-columns:minmax(0,380px);gap:clamp(20px,2.6vw,36px);
     border-top:1px solid var(--line-on-dark);padding-top:clamp(34px,4vw,54px);
   }
   .team-photo{
@@ -358,14 +389,14 @@
     font-family:var(--logo-font);font-size:1.5rem;letter-spacing:0.2em;
     color:rgba(255,255,255,0.4);
   }
+  .team-photo img{width:100%;height:100%;object-fit:cover;object-position:center 24%;}
   .team-card h3{font-size:1.1rem;font-weight:500;margin-top:22px;color:var(--white);}
   .team-card .role{
     font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;
     color:var(--stone-on-dark);margin-top:9px;
   }
   .team-card p{color:var(--stone-on-dark);font-size:0.87rem;margin-top:14px;line-height:1.55;}
-  @media (max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr);}}
-  @media (max-width:520px){.team-grid{grid-template-columns:1fr;}}
+  @media (max-width:520px){.team-grid{grid-template-columns:minmax(0,1fr);}}
 
   /* ================= STATS ================= */
   .stats{
@@ -399,7 +430,7 @@
 
   /* ================= CONTACT ================= */
   .contact{padding:var(--section-pad) 0;background:var(--ivory);}
-  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,6vw,90px);}
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:clamp(30px,4vw,54px);}
   .contact-left h2{font-size:clamp(2.4rem,4.8vw,4.1rem);max-width:11ch;}
   .contact-left p{color:var(--stone-dim);max-width:38ch;margin-top:22px;font-size:0.98rem;}
   .contact-details{margin-top:44px;}
@@ -430,15 +461,15 @@
   .contact-form.hide{display:none;}
 
   @media (max-width:900px){
-    .studio-grid,.contact-grid{grid-template-columns:1fr;}
+    .studio-grid{grid-template-columns:1fr;}
     .studio-media{order:-1;}
   }
 
   /* ================= FOOTER ================= */
   footer{background:var(--charcoal);color:var(--ivory);padding-top:var(--section-pad);}
   .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:60px;}
-  .footer-brand .ayg-mark{height:82px;}
-  .footer-brand p{margin-top:24px;color:var(--stone-on-dark);max-width:32ch;font-size:0.9rem;}
+  .footer-brand .ayg-mark{height:70px;}
+  .footer-brand p{margin-top:18px;color:var(--stone-on-dark);max-width:32ch;font-size:0.9rem;}
   .footer-col h4{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--stone-on-dark);margin-bottom:18px;}
   .footer-col a,.footer-col p{display:block;font-size:0.92rem;color:var(--concrete-2);margin-bottom:10px;}
   .footer-col a:hover{color:var(--white);}
@@ -449,6 +480,15 @@
     transition:border-color 0.3s var(--ease),color 0.3s var(--ease);
   }
   .social-row a:hover{border-color:var(--white);color:var(--white);}
+  .social-row a:focus-visible,.whatsapp-float:focus-visible{outline:2px solid #fff;outline-offset:4px;}
+  .whatsapp-float{
+    position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:800;
+    width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    color:#fff;background:#25d366;box-shadow:0 8px 24px rgba(0,0,0,0.24);
+    transition:transform 0.25s var(--ease),box-shadow 0.25s var(--ease);
+  }
+  .whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,0.3);}
+  .whatsapp-float svg{display:block;width:31px;height:31px;fill:currentColor;}
   .footer-bottom{
     border-top:1px solid var(--line-on-dark);padding:26px 0;
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
@@ -468,17 +508,7 @@
 <!-- ================= NAV ================= -->
 <header class="site-nav" id="siteNav">
   <a href="#top" class="brand-mark" aria-label="AYG Design Studio">
-    <svg class="ayg-mark" viewBox="0 0 283 162" role="img" aria-label="AYG design studio">
-      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="14">
-        <path d="M8 110 L49.8 14 L91.5 110"/>
-        <path d="M89.7 14 L124.7 66 L159.7 14"/>
-        <path d="M124.7 66 L124.7 110"/>
-        <path d="M274.3 62 A50.5 50.5 0 1 1 256.3 24.3"/>
-        <path d="M222 62 L274.3 62"/>
-      </g>
-      <text class="ayg-word" x="4.5" y="146" textLength="273.3" lengthAdjust="spacing"
-            fill="currentColor" font-size="31">design studio</text>
-    </svg>
+    <img class="ayg-mark" src="ayg-logo-cropped.png" alt="AYG Design Studio">
   </a>
   <nav class="primary-links">
     <a href="#top">Home</a>
@@ -535,6 +565,14 @@
       </div>
       <div class="studio-media reveal reveal-delay-2">
         <div class="img-panel frame-marks"></div>
+        <div class="studio-map">
+          <a class="studio-map-image" href="https://maps.app.goo.gl/Fc7aNFti77eW7EZ87" target="_blank" rel="noopener noreferrer" aria-label="Open the AYG Design Studio location in Google Maps">
+            <img src="studio-map.png" alt="Google Maps view of AYG Design Studio in Barnala"><span class="studio-map-brand" aria-hidden="true"><img src="ayg-logo-cropped.png" alt=""></span>
+          </a>
+          <a class="studio-map-link" href="https://maps.app.goo.gl/Fc7aNFti77eW7EZ87" target="_blank" rel="noopener noreferrer">
+            <span>Open exact location in Google Maps</span><span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
         <div class="studio-media-caption">
           <span>Site &amp; Studio</span>
           <span>Barnala, Punjab</span>
@@ -563,7 +601,7 @@
     </div>
 
     <div class="project-block reveal">
-      <div class="project-media frame-marks" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=75');">
+      <div class="project-media frame-marks" style="background-image:url('project-patwari.jpg');">
         <div class="meta-top">
           <span>01</span>
           <div class="tags"><span>Barnala, Punjab</span><span>Residential Architecture</span><span>2025</span></div>
@@ -579,7 +617,7 @@
     </div>
 
     <div class="project-block reveal">
-      <div class="project-media frame-marks" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=75');">
+      <div class="project-media frame-marks" style="background-image:url('project-d2.jpg');">
         <div class="meta-top">
           <span>02</span>
           <div class="tags"><span>Ludhiana, Punjab</span><span>Luxury Interiors</span><span>2025</span></div>
@@ -595,7 +633,7 @@
     </div>
 
     <div class="project-block reveal">
-      <div class="project-media frame-marks" style="background-image:url('https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1600&q=75');">
+      <div class="project-media frame-marks" style="background-image:url('project-classic.png');">
         <div class="meta-top">
           <span>03</span>
           <div class="tags"><span>Barnala, Punjab</span><span>Commercial Spaces</span><span>2023</span></div>
@@ -611,7 +649,7 @@
     </div>
 
     <div class="project-block reveal">
-      <div class="project-media frame-marks" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=75');">
+      <div class="project-media frame-marks" style="background-image:url('project-7.jpg');">
         <div class="meta-top">
           <span>04</span>
           <div class="tags"><span>Malwa Region, Punjab</span><span>Hospitality Design</span><span>2024</span></div>
@@ -700,36 +738,12 @@
 
     <div class="team-grid reveal">
       <article class="team-card">
-        <!-- To use a real photo: style="background-image:url('images/ayush.jpg')" -->
-        <div class="team-photo"><span class="monogram">AG</span></div>
+        <div class="team-photo"><img src="ayush-garg.png" alt="Portrait of Ar. Ayush Garg"></div>
         <h3>Ar. Ayush Garg</h3>
         <div class="role">Principal Architect &middot; B.Arch</div>
         <p>Leads every project end to end &mdash; brief, design, drawings and site &mdash; from the studio in Barnala.</p>
       </article>
 
-      <!-- ===== TEAM MEMBER 2 — replace name, role and text ===== -->
-      <article class="team-card">
-        <div class="team-photo"><span class="monogram">&mdash;</span></div>
-        <h3>Team Member Name</h3>
-        <div class="role">Senior Architect</div>
-        <p>Add a short line here about what this person owns on a project.</p>
-      </article>
-
-      <!-- ===== TEAM MEMBER 3 — replace name, role and text ===== -->
-      <article class="team-card">
-        <div class="team-photo"><span class="monogram">&mdash;</span></div>
-        <h3>Team Member Name</h3>
-        <div class="role">Interior Designer</div>
-        <p>Add a short line here about what this person owns on a project.</p>
-      </article>
-
-      <!-- ===== TEAM MEMBER 4 — replace name, role and text ===== -->
-      <article class="team-card">
-        <div class="team-photo"><span class="monogram">&mdash;</span></div>
-        <h3>Team Member Name</h3>
-        <div class="role">Site &amp; Execution Lead</div>
-        <p>Add a short line here about what this person owns on a project.</p>
-      </article>
     </div>
   </div>
 </section>
@@ -789,12 +803,6 @@
         <h2 style="margin-top:14px;">Let&rsquo;s create your next space.</h2>
         <p>Tell us a little about your site and what you have in mind. We reply to every enquiry within one working day.</p>
 
-        <div class="contact-details">
-          <div class="row"><span class="k">Phone</span><span class="v">+91 92179 71324 &nbsp;&middot;&nbsp; +91 94640 01404</span></div>
-          <div class="row"><span class="k">Email</span><span class="v">info.aygdesignstudio@gmail.com</span></div>
-          <div class="row"><span class="k">Studio</span><span class="v">Opposite UCO Bank, Sidana Street, Barnala, Punjab 148101</span></div>
-          <div class="row"><span class="k">Web</span><span class="v">www.aygdesignstudio.com</span></div>
-        </div>
       </div>
 
       <div class="reveal reveal-delay-2">
@@ -844,23 +852,13 @@
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <svg class="ayg-mark" viewBox="0 0 283 162" role="img" aria-label="AYG design studio">
-      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="14">
-        <path d="M8 110 L49.8 14 L91.5 110"/>
-        <path d="M89.7 14 L124.7 66 L159.7 14"/>
-        <path d="M124.7 66 L124.7 110"/>
-        <path d="M274.3 62 A50.5 50.5 0 1 1 256.3 24.3"/>
-        <path d="M222 62 L274.3 62"/>
-      </g>
-      <text class="ayg-word" x="4.5" y="146" textLength="273.3" lengthAdjust="spacing"
-            fill="currentColor" font-size="31">design studio</text>
-    </svg>
+        <img class="ayg-mark" src="ayg-logo-cropped.png" alt="AYG Design Studio">
         <div class="ayg-tagline">Architecture &nbsp;I&nbsp; Interiors</div>
         <p>Architecture, interiors, planning and construction, led end to end from Barnala, Punjab.</p>
         <div class="social-row">
-          <a href="#" aria-label="Instagram">IG</a>
-          <a href="#" aria-label="Facebook">FB</a>
-          <a href="#" aria-label="LinkedIn">IN</a>
+          <a href="https://www.instagram.com/aygdesignstudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">IG</a>
+          <a href="https://www.facebook.com/profile.php?id=100058453245720" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">FB</a>
+          <a href="https://www.linkedin.com/in/arayushgarg/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">IN</a>
         </div>
       </div>
       <div class="footer-col">
@@ -872,7 +870,7 @@
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
-        <p>+91 92179 71324</p>
+        <a href="tel:+919217971324">+91 92179 71324</a>
         <p>+91 94640 01404</p>
         <p>info.aygdesignstudio@gmail.com</p>
       </div>
@@ -889,6 +887,12 @@
     </div>
   </div>
 </footer>
+
+<a class="whatsapp-float" href="https://wa.me/919217971324?text=Hi%20AYG%20Design%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat with AYG Design Studio on WhatsApp">
+  <svg viewBox="0 0 32 32" role="img" aria-hidden="true">
+    <path d="M16.02 3.2A12.72 12.72 0 0 0 5.1 22.43L3.36 28.8l6.52-1.71A12.75 12.75 0 1 0 16.02 3.2Zm0 23.2c-2 0-3.96-.54-5.67-1.57l-.4-.24-3.87 1.01 1.03-3.77-.26-.4a10.36 10.36 0 1 1 9.17 4.97Zm5.68-7.75c-.31-.15-1.85-.92-2.14-1.03-.29-.1-.5-.15-.71.16-.21.31-.81 1.02-.99 1.23-.18.2-.36.23-.67.08-.31-.15-1.3-.48-2.47-1.53-.91-.81-1.52-1.82-1.7-2.13-.18-.31-.02-.47.14-.62.14-.14.31-.36.46-.54.15-.18.2-.31.31-.52.1-.21.05-.39-.03-.54-.08-.15-.71-1.71-.97-2.34-.25-.61-.51-.53-.71-.54l-.6-.01c-.21 0-.54.08-.82.39-.28.31-1.08 1.05-1.08 2.56 0 1.51 1.11 2.97 1.26 3.18.15.21 2.18 3.33 5.28 4.67.74.32 1.32.52 1.77.66.74.24 1.41.21 1.94.13.59-.09 1.85-.76 2.11-1.49.26-.73.26-1.36.18-1.49-.08-.13-.28-.21-.59-.36Z"/>
+  </svg>
+</a>
 
 <script>
   // nav background on scroll
