@@ -432,11 +432,21 @@
 
   /* ================= TESTIMONIALS ================= */
   .testimonials{padding:var(--section-pad) 0;background:var(--graphite-2);color:var(--ivory);}
-  .quote-mark{font-size:5.5rem;line-height:1;color:rgba(255,255,255,0.5);font-weight:200;}
-  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,4vw,54px);margin-top:8px;}
-  .testi-card p.quote{font-size:1.02rem;font-weight:300;line-height:1.6;max-width:36ch;color:rgba(255,255,255,0.92);}
-  .testi-card .attribution{margin-top:22px;font-size:0.74rem;letter-spacing:0.06em;color:var(--stone-on-dark);}
-  @media (max-width:860px){.testi-grid{grid-template-columns:1fr;}}
+  .testimonials .section-head{margin-bottom:38px;}
+  .google-review-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:22px;}
+  .google-review-score{display:flex;align-items:center;gap:12px;font-size:0.8rem;color:var(--stone-on-dark);letter-spacing:0.04em;}
+  .google-review-score strong{font-size:1.55rem;font-weight:500;color:var(--white);letter-spacing:0;}
+  .google-review-stars{color:#fbbc04;letter-spacing:0.12em;font-size:1rem;white-space:nowrap;}
+  .google-review-link{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid var(--line-on-dark);font-size:0.68rem;letter-spacing:0.13em;text-transform:uppercase;color:var(--white);transition:border-color 0.3s var(--ease),background 0.3s var(--ease);}
+  .google-review-link:hover{border-color:var(--white);background:rgba(255,255,255,0.06);}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:34px;background:var(--line-on-dark);border:1px solid var(--line-on-dark);}
+  .testi-card{padding:clamp(24px,3vw,40px);background:var(--graphite-2);display:flex;flex-direction:column;min-height:270px;}
+  .testi-card .review-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;}
+  .testi-card .google-g{font-family:Arial,sans-serif;font-size:1.1rem;font-weight:700;color:#4285f4;}
+  .testi-card p.quote{font-size:1.02rem;font-weight:300;line-height:1.65;max-width:36ch;color:rgba(255,255,255,0.92);margin:0;}
+  .testi-card .attribution{margin-top:auto;padding-top:26px;font-size:0.74rem;letter-spacing:0.06em;color:var(--stone-on-dark);}
+  .testi-card .reviewer{color:var(--white);font-weight:500;display:block;margin-bottom:4px;}
+  @media (max-width:860px){.testi-grid{grid-template-columns:1fr;}.testi-card{min-height:0;}}
 
   /* ================= CONTACT ================= */
   .contact{padding:var(--section-pad) 0;background:var(--ivory);}
@@ -780,26 +790,35 @@
   </div>
 </section>
 
-<!-- ================= TESTIMONIALS ================= -->
-<section class="testimonials">
+<!-- ================= GOOGLE REVIEWS ================= -->
+<section class="testimonials" id="reviews">
   <div class="wrap">
-    <span class="eyebrow-label reveal">Client Notes</span>
+    <span class="eyebrow-label reveal">Google Reviews</span>
+    <div class="google-review-heading reveal">
+      <div>
+        <h2 style="font-size:clamp(2.2rem,4.4vw,3.8rem);font-weight:700;line-height:1.08;margin-top:14px;">Words from our clients.</h2>
+        <div class="google-review-score" aria-label="Rated 5 out of 5 from 8 Google reviews">
+          <strong>5.0</strong><span class="google-review-stars" aria-hidden="true">★★★★★</span><span>8 Google reviews</span>
+        </div>
+      </div>
+      <a class="google-review-link" href="https://www.google.com/maps/place/AYG+DESIGN+STUDIO/@30.368189,75.5400118,18z/data=!4m6!3m5!1s0x3910f33b6612e36d:0x9ff5db692d993fa6!8m2!3d30.3681372!4d75.5404322!16s%2Fg%2F11zyj9sc_j" target="_blank" rel="noopener noreferrer">Read all reviews on Google <span aria-hidden="true">↗</span></a>
+    </div>
     <div class="testi-grid">
-      <div class="testi-card reveal">
-        <div class="quote-mark">&ldquo;</div>
-        <p class="quote">Every detail felt considered before we even asked the question. Our home now feels larger, quieter and entirely our own.</p>
-        <div class="attribution">Private Residence &middot; Barnala</div>
-      </div>
-      <div class="testi-card reveal reveal-delay-1">
-        <div class="quote-mark">&ldquo;</div>
-        <p class="quote">AYG turned a difficult, awkward site into the best room in our house. We still notice something new in the light every week.</p>
-        <div class="attribution">Homeowner &middot; Ludhiana</div>
-      </div>
-      <div class="testi-card reveal reveal-delay-2">
-        <div class="quote-mark">&ldquo;</div>
-        <p class="quote">Professional, precise and unhurried. They treated our office like it was their own building.</p>
-        <div class="attribution">Commercial Client &middot; Barnala</div>
-      </div>
+      <article class="testi-card reveal">
+        <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
+        <p class="quote">“Best architects that i have come across so far! I genuinely felt heard...”</p>
+        <div class="attribution"><span class="reviewer">Yashasvi Chahal</span>Google review · 4 weeks ago</div>
+      </article>
+      <article class="testi-card reveal reveal-delay-1">
+        <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
+        <p class="quote">“AYG design offers excellent service. I initially reached out to them only for interior suggestions but ended up using their services for complete architecture and designs...”</p>
+        <div class="attribution"><span class="reviewer">Yashvee Gupta</span>Google review · 4 weeks ago</div>
+      </article>
+      <article class="testi-card reveal reveal-delay-2">
+        <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
+        <p class="quote">“Really appreciated the creativity, attention to detail, and the way everything was planned and executed. The designs were thoughtful, practical, and aesthetically pleasing.”</p>
+        <div class="attribution"><span class="reviewer">Aryan</span>Google review · 4 weeks ago</div>
+      </article>
     </div>
   </div>
 </section>
