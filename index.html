@@ -1051,7 +1051,7 @@
         ? reviewCards.find(card => card.offsetLeft > current + 8) || reviewCards[reviewCards.length - 1]
         : [...reviewCards].reverse().find(card => card.offsetLeft < current - 8) || reviewCards[0];
       reviewTrack.scrollTo({
-        left: Math.max(0, Math.min(targetCard.offsetLeft - reviewTrack.offsetLeft, reviewTrack.scrollWidth - reviewTrack.clientWidth)),
+        left: Math.max(0, Math.min(reviewTrack.scrollLeft + targetCard.getBoundingClientRect().left - reviewTrack.getBoundingClientRect().left, reviewTrack.scrollWidth - reviewTrack.clientWidth)),
         behavior: reduceMotion ? 'auto' : 'smooth'
       });
     };
