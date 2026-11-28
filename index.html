@@ -458,8 +458,10 @@
 
   /* ================= CONTACT ================= */
   .contact{padding:var(--section-pad) 0;background:var(--ivory);}
-  .contact-grid{display:grid;grid-template-columns:1fr;gap:clamp(30px,4vw,54px);}
-  .contact-left h2{font-size:clamp(2.4rem,4.8vw,4.1rem);max-width:11ch;}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,0.78fr) minmax(0,1.22fr);gap:clamp(40px,7vw,110px);align-items:start;}
+  .contact-left h2{font-size:clamp(2.4rem,4.8vw,4.1rem);max-width:11ch;color:var(--charcoal);}
+  .contact-left .eyebrow-label{color:var(--stone);}
+  @media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:clamp(30px,4vw,54px);}}
   .contact-left p{color:var(--stone-dim);max-width:38ch;margin-top:22px;font-size:0.98rem;}
   .contact-details{margin-top:44px;}
   .contact-details .row{display:flex;flex-direction:column;padding:16px 0;border-top:1px solid var(--line-on-light);}
