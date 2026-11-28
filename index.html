@@ -439,11 +439,11 @@
   .google-review-stars{color:#fbbc04;letter-spacing:0.12em;font-size:1rem;white-space:nowrap;}
   .google-review-link{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid var(--line-on-dark);font-size:0.68rem;letter-spacing:0.13em;text-transform:uppercase;color:var(--white);transition:border-color 0.3s var(--ease),background 0.3s var(--ease);}
   .google-review-link:hover{border-color:var(--white);background:rgba(255,255,255,0.06);}
-  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:34px;background:var(--line-on-dark);border:1px solid var(--line-on-dark);}
-  .testi-card{padding:clamp(24px,3vw,40px);background:var(--graphite-2);display:flex;flex-direction:column;min-height:270px;}
+  .testi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:34px;background:var(--line-on-dark);border:1px solid var(--line-on-dark);}
+  .testi-card{padding:clamp(24px,3vw,40px);background:var(--graphite-2);display:flex;flex-direction:column;min-height:300px;}
   .testi-card .review-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;}
   .testi-card .google-g{font-family:Arial,sans-serif;font-size:1.1rem;font-weight:700;color:#4285f4;}
-  .testi-card p.quote{font-size:1.02rem;font-weight:300;line-height:1.65;max-width:36ch;color:rgba(255,255,255,0.92);margin:0;}
+  .testi-card p.quote{font-size:1rem;font-weight:300;line-height:1.72;max-width:54ch;color:rgba(255,255,255,0.92);margin:0;}
   .testi-card .attribution{margin-top:auto;padding-top:26px;font-size:0.74rem;letter-spacing:0.06em;color:var(--stone-on-dark);}
   .testi-card .reviewer{color:var(--white);font-weight:500;display:block;margin-bottom:4px;}
   @media (max-width:860px){.testi-grid{grid-template-columns:1fr;}.testi-card{min-height:0;}}
@@ -788,9 +788,7 @@
       </div>
     </div>
   </div>
-</section>
-
-<!-- ================= GOOGLE REVIEWS ================= -->
+</sec<!-- ================= GOOGLE REVIEWS ================= -->
 <section class="testimonials" id="reviews">
   <div class="wrap">
     <span class="eyebrow-label reveal">Google Reviews</span>
@@ -806,18 +804,38 @@
     <div class="testi-grid">
       <article class="testi-card reveal">
         <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
-        <p class="quote">“Best architects that i have come across so far! I genuinely felt heard...”</p>
+        <p class="quote">“Best architects that i have come across so far! I genuinely felt heard, they didn’t just give great creative ideas but also made sure my thought process was taken care of and gelled into what they were designing. The space was utilized in the best way possible. These people are genuine and respect time (a rare quality i have seen in architects tbh). Ayush was handling it for us and he is really really great at it in every aspect. Highly Recommended.”</p>
         <div class="attribution"><span class="reviewer">Yashasvi Chahal</span>Google review · 4 weeks ago</div>
       </article>
       <article class="testi-card reveal reveal-delay-1">
         <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
-        <p class="quote">“AYG design offers excellent service. I initially reached out to them only for interior suggestions but ended up using their services for complete architecture and designs...”</p>
+        <p class="quote">“AYG design offers excellent service. I initially reached out to them only for interior suggestions but ended up using their services for complete architecture and designs of my room and bathroom as well as for closets of my master bedroom. Their designs are innovative, sleek and classic while taking into account the needs of customer. Overall great service and would recommend folks to definitely connect with Ayush and his team while designing their home or office space.”</p>
         <div class="attribution"><span class="reviewer">Yashvee Gupta</span>Google review · 4 weeks ago</div>
       </article>
-      <article class="testi-card reveal reveal-delay-2">
+      <article class="testi-card reveal">
         <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
-        <p class="quote">“Really appreciated the creativity, attention to detail, and the way everything was planned and executed. The designs were thoughtful, practical, and aesthetically pleasing.”</p>
+        <p class="quote">“Really appreciated the creativity, attention to detail, and the way everything was planned and executed. The designs were thoughtful, practical, and aesthetically pleasing. Communication was smooth throughout the process, and all our requirements were understood perfectly. Highly recommended for anyone looking for professional and creative architectural services!”</p>
         <div class="attribution"><span class="reviewer">Aryan</span>Google review · 4 weeks ago</div>
+      </article>
+      <article class="testi-card reveal reveal-delay-1">
+        <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
+        <p class="quote">“I got interiors done for my hyderabad flat and we are really satisfied with the result. He brings New ideas and fresh perspective to the home spaces. Highly recommended”</p>
+        <div class="attribution"><span class="reviewer">Anjali Gupta</span>Google review · 4 weeks ago</div>
+      </article>
+      <article class="testi-card reveal">
+        <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
+        <p class="quote">“I had my house renovations done by Ar. Ayush, it was a very pleasant experience and design was very good. All and all I loved the services provided.”</p>
+        <div class="attribution"><span class="reviewer">Karan Garg</span>Google review · 1 month ago</div>
+      </article>
+      <article class="testi-card reveal reveal-delay-1">
+        <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
+        <p class="quote">“great service, had my room re-designed and it was done with great detailing and just like how i wanted it. would recommend.”</p>
+        <div class="attribution"><span class="reviewer">Afshan</span>Google review · 1 month ago</div>
+      </article>
+      <article class="testi-card reveal">
+        <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
+        <p class="quote">“Got my interior work done, excellent service and great design options.”</p>
+        <div class="attribution"><span class="reviewer">Pranav Singla</span>Google review · 1 month ago</div>
       </article>
     </div>
   </div>
