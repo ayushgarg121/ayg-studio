@@ -439,14 +439,22 @@
   .google-review-stars{color:#fbbc04;letter-spacing:0.12em;font-size:1rem;white-space:nowrap;}
   .google-review-link{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid var(--line-on-dark);font-size:0.68rem;letter-spacing:0.13em;text-transform:uppercase;color:var(--white);transition:border-color 0.3s var(--ease),background 0.3s var(--ease);}
   .google-review-link:hover{border-color:var(--white);background:rgba(255,255,255,0.06);}
-  .testi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:34px;background:var(--line-on-dark);border:1px solid var(--line-on-dark);}
-  .testi-card{padding:clamp(24px,3vw,40px);background:var(--graphite-2);display:flex;flex-direction:column;min-height:300px;}
+  .reviews-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:34px 0 14px;}
+  .reviews-carousel-note{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--stone-on-dark);}
+  .reviews-arrow-group{display:flex;gap:10px;}
+  .reviews-arrow{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-on-dark);background:transparent;color:var(--white);font-size:1.4rem;line-height:1;transition:background 0.3s var(--ease),color 0.3s var(--ease),border-color 0.3s var(--ease);}
+  .reviews-arrow:hover:not(:disabled){background:var(--white);color:var(--charcoal);border-color:var(--white);}
+  .reviews-arrow:disabled{opacity:0.3;cursor:default;}
+  .testi-grid{display:flex;gap:16px;margin-top:0;padding:1px;border:1px solid var(--line-on-dark);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .testi-grid::-webkit-scrollbar{display:none;}
+  .testi-card{flex:0 0 calc((100% - 32px)/3);padding:clamp(24px,3vw,40px);background:var(--graphite-2);display:flex;flex-direction:column;min-height:350px;scroll-snap-align:start;}
   .testi-card .review-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;}
   .testi-card .google-g{font-family:Arial,sans-serif;font-size:1.1rem;font-weight:700;color:#4285f4;}
   .testi-card p.quote{font-size:1rem;font-weight:300;line-height:1.72;max-width:54ch;color:rgba(255,255,255,0.92);margin:0;}
   .testi-card .attribution{margin-top:auto;padding-top:26px;font-size:0.74rem;letter-spacing:0.06em;color:var(--stone-on-dark);}
   .testi-card .reviewer{color:var(--white);font-weight:500;display:block;margin-bottom:4px;}
-  @media (max-width:860px){.testi-grid{grid-template-columns:1fr;}.testi-card{min-height:0;}}
+  @media (max-width:1000px){.testi-card{flex-basis:calc((100% - 16px)/2);min-height:330px;}}
+  @media (max-width:640px){.reviews-carousel-controls{margin-top:26px;}.reviews-arrow{width:42px;height:42px;}.testi-grid{gap:12px;}.testi-card{flex-basis:88%;min-height:0;padding:26px 22px;}.testi-card p.quote{font-size:0.94rem;}}
 
   /* ================= CONTACT ================= */
   .contact{padding:var(--section-pad) 0;background:var(--ivory);}
@@ -801,8 +809,22 @@
       </div>
       <a class="google-review-link" href="https://www.google.com/maps/place/AYG+DESIGN+STUDIO/@30.368189,75.5400118,18z/data=!4m6!3m5!1s0x3910f33b6612e36d:0x9ff5db692d993fa6!8m2!3d30.3681372!4d75.5404322!16s%2Fg%2F11zyj9sc_j" target="_blank" rel="noopener noreferrer">Read all reviews on Google <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="testi-grid">
-      <article class="testi-card reveal">
+    <div class="reviews-carousel-controls" aria-label="Review carousel controls">
+      <span class="reviews-carousel-note">Selected client reviews</span>
+      <div class="reviews-arrow-group">
+        <button class="reviews-arrow" type="button" id="reviewsPrev" aria-label="Previous reviews">←</button>
+        <button class="reviews-arrow" type="button" id="reviewsNext" aria-label="Next reviews">→</button>
+      </div>
+    </div>
+    <div class="testi-grid" id="reviewsTrack" aria-label="Client reviews">
+      
+      
+      
+      
+      
+      
+      
+          <article class="testi-card reveal">
         <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
         <p class="quote">“Best architects that i have come across so far! I genuinely felt heard, they didn’t just give great creative ideas but also made sure my thought process was taken care of and gelled into what they were designing. The space was utilized in the best way possible. These people are genuine and respect time (a rare quality i have seen in architects tbh). Ayush was handling it for us and he is really really great at it in every aspect. Highly Recommended.”</p>
         <div class="attribution"><span class="reviewer">Yashasvi Chahal</span>Google review · 4 weeks ago</div>
@@ -817,15 +839,15 @@
         <p class="quote">“Really appreciated the creativity, attention to detail, and the way everything was planned and executed. The designs were thoughtful, practical, and aesthetically pleasing. Communication was smooth throughout the process, and all our requirements were understood perfectly. Highly recommended for anyone looking for professional and creative architectural services!”</p>
         <div class="attribution"><span class="reviewer">Aryan</span>Google review · 4 weeks ago</div>
       </article>
-      <article class="testi-card reveal reveal-delay-1">
-        <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
-        <p class="quote">“I got interiors done for my hyderabad flat and we are really satisfied with the result. He brings New ideas and fresh perspective to the home spaces. Highly recommended”</p>
-        <div class="attribution"><span class="reviewer">Anjali Gupta</span>Google review · 4 weeks ago</div>
-      </article>
       <article class="testi-card reveal">
         <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
         <p class="quote">“I had my house renovations done by Ar. Ayush, it was a very pleasant experience and design was very good. All and all I loved the services provided.”</p>
         <div class="attribution"><span class="reviewer">Karan Garg</span>Google review · 1 month ago</div>
+      </article>
+      <article class="testi-card reveal reveal-delay-1">
+        <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
+        <p class="quote">“I got interiors done for my hyderabad flat and we are really satisfied with the result. He brings New ideas and fresh perspective to the home spaces. Highly recommended”</p>
+        <div class="attribution"><span class="reviewer">Anjali Gupta</span>Google review · 4 weeks ago</div>
       </article>
       <article class="testi-card reveal reveal-delay-1">
         <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
@@ -1010,6 +1032,29 @@
     });
   }, {threshold:0.4});
   stats.forEach(el => statObserver.observe(el));
+
+  // horizontal Google reviews carousel
+  const reviewTrack = document.getElementById('reviewsTrack');
+  const reviewsPrev = document.getElementById('reviewsPrev');
+  const reviewsNext = document.getElementById('reviewsNext');
+  if (reviewTrack && reviewsPrev && reviewsNext) {
+    const updateReviewArrows = () => {
+      const maxScroll = reviewTrack.scrollWidth - reviewTrack.clientWidth;
+      reviewsPrev.disabled = reviewTrack.scrollLeft <= 4;
+      reviewsNext.disabled = reviewTrack.scrollLeft >= maxScroll - 4;
+    };
+    const moveReviews = direction => {
+      const card = reviewTrack.querySelector('.testi-card');
+      const gap = parseFloat(getComputedStyle(reviewTrack).columnGap) || 16;
+      const distance = card ? card.getBoundingClientRect().width + gap : reviewTrack.clientWidth;
+      reviewTrack.scrollBy({left: direction * distance, behavior: reduceMotion ? 'auto' : 'smooth'});
+    };
+    reviewsPrev.addEventListener('click', () => moveReviews(-1));
+    reviewsNext.addEventListener('click', () => moveReviews(1));
+    reviewTrack.addEventListener('scroll', updateReviewArrows, {passive:true});
+    window.addEventListener('resize', updateReviewArrows);
+    updateReviewArrows();
+  }
 
   // contact form (no backend — front-end confirmation only)
   const form = document.getElementById('contactForm');
