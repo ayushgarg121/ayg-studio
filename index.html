@@ -447,6 +447,7 @@
   .reviews-arrow:disabled{opacity:0.3;cursor:default;}
   .testi-grid{display:flex;gap:16px;margin-top:0;padding:1px;border:1px solid var(--line-on-dark);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
   .testi-grid::-webkit-scrollbar{display:none;}
+  .testi-card.is-hidden{display:none!important;}
   .testi-card{flex:0 0 calc((100% - 32px)/3);padding:clamp(24px,3vw,40px);background:var(--graphite-2);display:flex;flex-direction:column;min-height:350px;scroll-snap-align:start;}
   .testi-card .review-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;}
   .testi-card .google-g{font-family:Arial,sans-serif;font-size:1.1rem;font-weight:700;color:#4285f4;}
@@ -1035,34 +1036,38 @@
   }, {threshold:0.4});
   stats.forEach(el => statObserver.observe(el));
 
-  // horizontal Google reviews carousel
+  // paged client reviews: reveal the next set when an arrow is clicked
   const reviewTrack = document.getElementById('reviewsTrack');
   const reviewsPrev = document.getElementById('reviewsPrev');
   const reviewsNext = document.getElementById('reviewsNext');
   if (reviewTrack && reviewsPrev && reviewsNext) {
     const reviewCards = Array.from(reviewTrack.querySelectorAll('.testi-card'));
-    const updateReviewArrows = () => {
-      const maxScroll = Math.max(0, reviewTrack.scrollWidth - reviewTrack.clientWidth);
-      reviewsPrev.disabled = maxScroll <= 4 || reviewTrack.scrollLeft <= 4;
-      reviewsNext.disabled = maxScroll <= 4 || reviewTrack.scrollLeft >= maxScroll - 4;
-    };
-    const moveReviews = direction => {
-      if (!reviewCards.length) return;
-      const current = reviewTrack.scrollLeft;
-      const targetCard = direction > 0
-        ? reviewCards.find(card => card.offsetLeft > current + 8) || reviewCards[reviewCards.length - 1]
-        : [...reviewCards].reverse().find(card => card.offsetLeft < current - 8) || reviewCards[0];
-      reviewTrack.scrollTo({
-        left: Math.max(0, Math.min(reviewTrack.scrollLeft + targetCard.getBoundingClientRect().left - reviewTrack.getBoundingClientRect().left, reviewTrack.scrollWidth - reviewTrack.clientWidth)),
-        behavior: reduceMotion ? 'auto' : 'smooth'
+    const cardsPerPage = 3;
+    const pageCount = Math.max(1, Math.ceil(reviewCards.length / cardsPerPage));
+    let reviewPage = 0;
+    const renderReviewPage = () => {
+      reviewCards.forEach((card, index) => {
+        const visible = Math.floor(index / cardsPerPage) === reviewPage;
+        card.classList.toggle('is-hidden', !visible);
+        if (visible) card.classList.add('in-view');
       });
+      reviewsPrev.disabled = reviewPage === 0;
+      reviewsNext.disabled = reviewPage >= pageCount - 1;
+      reviewTrack.scrollLeft = 0;
     };
-    reviewsPrev.onclick = () => moveReviews(-1);
-    reviewsNext.onclick = () => moveReviews(1);
-    reviewTrack.addEventListener('scroll', updateReviewArrows, {passive:true});
-    window.addEventListener('resize', updateReviewArrows);
-    requestAnimationFrame(updateReviewArrows);
-    setTimeout(updateReviewArrows, 350);
+    reviewsPrev.addEventListener('click', () => {
+      if (reviewPage > 0) {
+        reviewPage -= 1;
+        renderReviewPage();
+      }
+    });
+    reviewsNext.addEventListener('click', () => {
+      if (reviewPage < pageCount - 1) {
+        reviewPage += 1;
+        renderReviewPage();
+      }
+    });
+    renderReviewPage();
   }
 
   // contact form (no backend — front-end confirmation only)
