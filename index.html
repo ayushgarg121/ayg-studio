@@ -448,6 +448,7 @@
   .testi-grid{display:flex;gap:16px;margin-top:0;padding:1px;border:1px solid var(--line-on-dark);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
   .testi-grid::-webkit-scrollbar{display:none;}
   .testi-card.is-hidden{display:none!important;}
+  .testi-card[hidden]{display:none!important;}
   .testi-card{flex:0 0 calc((100% - 32px)/3);padding:clamp(24px,3vw,40px);background:var(--graphite-2);display:flex;flex-direction:column;min-height:350px;scroll-snap-align:start;}
   .testi-card .review-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;}
   .testi-card .google-g{font-family:Arial,sans-serif;font-size:1.1rem;font-weight:700;color:#4285f4;}
@@ -800,7 +801,7 @@
     </div>
   </div>
 </sec<!-- ================= GOOGLE REVIEWS ================= -->
-<section class="testimonials" id="reviews">
+<section class="testimonials" id="reviews" data-review-page="0">
   <div class="wrap">
     <span class="eyebrow-label reveal">Google Reviews</span>
     <div class="google-review-heading reveal">
@@ -815,8 +816,8 @@
     <div class="reviews-carousel-controls" aria-label="Review carousel controls">
       <span class="reviews-carousel-note">Selected client reviews</span>
       <div class="reviews-arrow-group">
-        <button class="reviews-arrow" type="button" id="reviewsPrev" aria-label="Previous reviews">←</button>
-        <button class="reviews-arrow" type="button" id="reviewsNext" aria-label="Next reviews">→</button>
+        <button class="reviews-arrow" type="button" id="reviewsPrev" aria-label="Previous reviews" disabled onclick="(function(b){var root=b.closest('#reviews');var cards=Array.from(root.querySelectorAll('.testi-card'));var total=Math.ceil(cards.length/3);var page=Number(root.dataset.reviewPage||0);page=b.id==='reviewsNext'?Math.min(page+1,total-1):Math.max(0,page-1);root.dataset.reviewPage=page;cards.forEach(function(card,i){card.hidden=Math.floor(i/3)!==page;card.classList.add('in-view');});root.querySelector('#reviewsPrev').disabled=page===0;root.querySelector('#reviewsNext').disabled=page>=total-1;})(this)">←</button>
+        <button class="reviews-arrow" type="button" id="reviewsNext" aria-label="Next reviews" onclick="(function(b){var root=b.closest('#reviews');var cards=Array.from(root.querySelectorAll('.testi-card'));var total=Math.ceil(cards.length/3);var page=Number(root.dataset.reviewPage||0);page=b.id==='reviewsNext'?Math.min(page+1,total-1):Math.max(0,page-1);root.dataset.reviewPage=page;cards.forEach(function(card,i){card.hidden=Math.floor(i/3)!==page;card.classList.add('in-view');});root.querySelector('#reviewsPrev').disabled=page===0;root.querySelector('#reviewsNext').disabled=page>=total-1;})(this)">→</button>
       </div>
     </div>
     <div class="testi-grid" id="reviewsTrack" aria-label="Client reviews">
@@ -842,22 +843,22 @@
         <p class="quote">“Really appreciated the creativity, attention to detail, and the way everything was planned and executed. The designs were thoughtful, practical, and aesthetically pleasing. Communication was smooth throughout the process, and all our requirements were understood perfectly. Highly recommended for anyone looking for professional and creative architectural services!”</p>
         <div class="attribution"><span class="reviewer">Aryan</span>Google review · 4 weeks ago</div>
       </article>
-      <article class="testi-card reveal">
+      <article hidden class="testi-card reveal">
         <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
         <p class="quote">“I had my house renovations done by Ar. Ayush, it was a very pleasant experience and design was very good. All and all I loved the services provided.”</p>
         <div class="attribution"><span class="reviewer">Karan Garg</span>Google review · 1 month ago</div>
       </article>
-      <article class="testi-card reveal reveal-delay-1">
+      <article hidden class="testi-card reveal reveal-delay-1">
         <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
         <p class="quote">“I got interiors done for my hyderabad flat and we are really satisfied with the result. He brings New ideas and fresh perspective to the home spaces. Highly recommended”</p>
         <div class="attribution"><span class="reviewer">Anjali Gupta</span>Google review · 4 weeks ago</div>
       </article>
-      <article class="testi-card reveal reveal-delay-1">
+      <article hidden class="testi-card reveal reveal-delay-1">
         <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
         <p class="quote">“great service, had my room re-designed and it was done with great detailing and just like how i wanted it. would recommend.”</p>
         <div class="attribution"><span class="reviewer">Afshan</span>Google review · 1 month ago</div>
       </article>
-      <article class="testi-card reveal">
+      <article hidden class="testi-card reveal">
         <div class="review-top"><span class="google-g" aria-label="Google">G</span><span class="google-review-stars" aria-label="5 stars">★★★★★</span></div>
         <p class="quote">“Got my interior work done, excellent service and great design options.”</p>
         <div class="attribution"><span class="reviewer">Pranav Singla</span>Google review · 1 month ago</div>
@@ -1036,39 +1037,8 @@
   }, {threshold:0.4});
   stats.forEach(el => statObserver.observe(el));
 
-  // paged client reviews: reveal the next set when an arrow is clicked
-  const reviewTrack = document.getElementById('reviewsTrack');
-  const reviewsPrev = document.getElementById('reviewsPrev');
-  const reviewsNext = document.getElementById('reviewsNext');
-  if (reviewTrack && reviewsPrev && reviewsNext) {
-    const reviewCards = Array.from(reviewTrack.querySelectorAll('.testi-card'));
-    const cardsPerPage = 3;
-    const pageCount = Math.max(1, Math.ceil(reviewCards.length / cardsPerPage));
-    let reviewPage = 0;
-    const renderReviewPage = () => {
-      reviewCards.forEach((card, index) => {
-        const visible = Math.floor(index / cardsPerPage) === reviewPage;
-        card.classList.toggle('is-hidden', !visible);
-        if (visible) card.classList.add('in-view');
-      });
-      reviewsPrev.disabled = reviewPage === 0;
-      reviewsNext.disabled = reviewPage >= pageCount - 1;
-      reviewTrack.scrollLeft = 0;
-    };
-    reviewsPrev.addEventListener('click', () => {
-      if (reviewPage > 0) {
-        reviewPage -= 1;
-        renderReviewPage();
-      }
-    });
-    reviewsNext.addEventListener('click', () => {
-      if (reviewPage < pageCount - 1) {
-        reviewPage += 1;
-        renderReviewPage();
-      }
-    });
-    renderReviewPage();
-  }
+  // Review pagination is handled directly by each arrow button's inline click handler.
+
 
   // contact form (no backend — front-end confirmation only)
   const form = document.getElementById('contactForm');
