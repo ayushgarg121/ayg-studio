@@ -442,7 +442,7 @@
   .reviews-carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:34px 0 14px;}
   .reviews-carousel-note{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--stone-on-dark);}
   .reviews-arrow-group{display:flex;gap:10px;}
-  .reviews-arrow{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-on-dark);background:transparent;color:var(--white);font-size:1.4rem;line-height:1;transition:background 0.3s var(--ease),color 0.3s var(--ease),border-color 0.3s var(--ease);}
+  .reviews-arrow{position:relative;z-index:2;pointer-events:auto;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-on-dark);background:transparent;color:var(--white);font-size:1.4rem;line-height:1;transition:background 0.3s var(--ease),color 0.3s var(--ease),border-color 0.3s var(--ease);}
   .reviews-arrow:hover:not(:disabled){background:var(--white);color:var(--charcoal);border-color:var(--white);}
   .reviews-arrow:disabled{opacity:0.3;cursor:default;}
   .testi-grid{display:flex;gap:16px;margin-top:0;padding:1px;border:1px solid var(--line-on-dark);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
@@ -1038,22 +1038,29 @@
   const reviewsPrev = document.getElementById('reviewsPrev');
   const reviewsNext = document.getElementById('reviewsNext');
   if (reviewTrack && reviewsPrev && reviewsNext) {
+    const reviewCards = Array.from(reviewTrack.querySelectorAll('.testi-card'));
     const updateReviewArrows = () => {
-      const maxScroll = reviewTrack.scrollWidth - reviewTrack.clientWidth;
-      reviewsPrev.disabled = reviewTrack.scrollLeft <= 4;
-      reviewsNext.disabled = reviewTrack.scrollLeft >= maxScroll - 4;
+      const maxScroll = Math.max(0, reviewTrack.scrollWidth - reviewTrack.clientWidth);
+      reviewsPrev.disabled = maxScroll <= 4 || reviewTrack.scrollLeft <= 4;
+      reviewsNext.disabled = maxScroll <= 4 || reviewTrack.scrollLeft >= maxScroll - 4;
     };
     const moveReviews = direction => {
-      const card = reviewTrack.querySelector('.testi-card');
-      const gap = parseFloat(getComputedStyle(reviewTrack).columnGap) || 16;
-      const distance = card ? card.getBoundingClientRect().width + gap : reviewTrack.clientWidth;
-      reviewTrack.scrollBy({left: direction * distance, behavior: reduceMotion ? 'auto' : 'smooth'});
+      if (!reviewCards.length) return;
+      const current = reviewTrack.scrollLeft;
+      const targetCard = direction > 0
+        ? reviewCards.find(card => card.offsetLeft > current + 8) || reviewCards[reviewCards.length - 1]
+        : [...reviewCards].reverse().find(card => card.offsetLeft < current - 8) || reviewCards[0];
+      reviewTrack.scrollTo({
+        left: Math.max(0, Math.min(targetCard.offsetLeft - reviewTrack.offsetLeft, reviewTrack.scrollWidth - reviewTrack.clientWidth)),
+        behavior: reduceMotion ? 'auto' : 'smooth'
+      });
     };
-    reviewsPrev.addEventListener('click', () => moveReviews(-1));
-    reviewsNext.addEventListener('click', () => moveReviews(1));
+    reviewsPrev.onclick = () => moveReviews(-1);
+    reviewsNext.onclick = () => moveReviews(1);
     reviewTrack.addEventListener('scroll', updateReviewArrows, {passive:true});
     window.addEventListener('resize', updateReviewArrows);
-    updateReviewArrows();
+    requestAnimationFrame(updateReviewArrows);
+    setTimeout(updateReviewArrows, 350);
   }
 
   // contact form (no backend — front-end confirmation only)
